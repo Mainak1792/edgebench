@@ -1,9 +1,10 @@
 """Hardware detection utilities — auto-detect platform, CPU, GPU, RAM, thermals."""
 
+from __future__ import annotations
+
 import platform
 import subprocess
 from pathlib import Path
-from typing import Optional
 
 import psutil
 from rich.panel import Panel
@@ -70,7 +71,7 @@ def detect_hardware() -> dict:
     return info
 
 
-def get_thermal_reading() -> Optional[float]:
+def get_thermal_reading() -> float | None:
     """Read current CPU/SoC temperature in Celsius.
 
     Works on: Jetson, Raspberry Pi, most Linux with thermal zones.
@@ -155,7 +156,7 @@ def format_hardware_info(hw: dict) -> Panel:
 # ── Private helpers ─────────────────────────────────────────────
 
 
-def _detect_jetson() -> Optional[dict]:
+def _detect_jetson() -> dict | None:
     """Detect NVIDIA Jetson platform from /proc/device-tree/model."""
     model_path = Path("/proc/device-tree/model")
     if not model_path.exists():
@@ -220,7 +221,7 @@ def _detect_raspberry_pi() -> dict:
                 "platform_slug": "rpi"}
 
 
-def _detect_cuda() -> Optional[str]:
+def _detect_cuda() -> str | None:
     """Detect CUDA version."""
     try:
         result = subprocess.run(
@@ -248,7 +249,7 @@ def _detect_cuda() -> Optional[str]:
     return None
 
 
-def _detect_nvidia_gpu() -> Optional[dict]:
+def _detect_nvidia_gpu() -> dict | None:
     """Detect NVIDIA GPU name and memory."""
     try:
         result = subprocess.run(
@@ -304,8 +305,11 @@ def _detect_runtimes() -> list[str]:
         pass
 
     try:
-        from tflite_runtime import interpreter as _
-        runtimes.append("tflite-runtime")
+        import importlib.util
+        if importlib.util.find_spec("tflite_runtime") is not None:
+            runtimes.append("tflite-runtime")
+        else:
+            raise ImportError
     except ImportError:
         try:
             import tensorflow as tf

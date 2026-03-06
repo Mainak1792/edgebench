@@ -1,7 +1,8 @@
 """Model format detection and metadata extraction."""
 
+from __future__ import annotations
+
 from pathlib import Path
-from typing import Optional
 
 
 FORMAT_MAP = {
@@ -14,7 +15,7 @@ FORMAT_MAP = {
 }
 
 
-def detect_model_format(model_path: Path) -> Optional[str]:
+def detect_model_format(model_path: Path) -> str | None:
     """Detect model format from file extension."""
     suffix = model_path.suffix.lower()
     return FORMAT_MAP.get(suffix)

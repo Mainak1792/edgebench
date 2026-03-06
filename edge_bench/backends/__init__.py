@@ -1,13 +1,11 @@
 """Backend registry — routes model formats to inference engines."""
 
 from __future__ import annotations
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from edge_bench.backends.base import BaseBackend
+from edge_bench.backends.base import BaseBackend
 
 
-def get_backend(model_format: str, device: str = "auto") -> "BaseBackend":
+def get_backend(model_format: str, device: str = "auto") -> BaseBackend:
     """Get the appropriate backend for a model format.
 
     Args:

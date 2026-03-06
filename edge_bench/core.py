@@ -1,16 +1,17 @@
 """Core benchmark engine — orchestrates model loading, inference, and metric collection."""
 
+from __future__ import annotations
+
 import statistics
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 import psutil
 
 from edge_bench.backends import get_backend
-from edge_bench.utils.hardware import get_thermal_reading, get_gpu_utilization
+from edge_bench.utils.hardware import get_gpu_utilization, get_thermal_reading
 
 
 @dataclass
@@ -22,7 +23,7 @@ class BenchmarkConfig:
     model_size_mb: float
     warmup_iterations: int = 5
     benchmark_iterations: int = 50
-    input_shape: Optional[tuple] = None
+    input_shape: tuple | None = None
     mode: str = "vision"  # "vision" or "llm"
     prompt: str = "The quick brown fox jumps over"
     max_tokens: int = 128
@@ -130,7 +131,7 @@ def run_benchmark(config: BenchmarkConfig) -> dict:
     }
 
 
-def _estimate_power(hw_info: dict, cpu_readings: list, gpu_readings: list) -> Optional[float]:
+def _estimate_power(hw_info: dict, cpu_readings: list, gpu_readings: list) -> float | None:
     """Rough power estimation based on platform and utilization.
 
     These are approximate TDP-based estimates. For real measurements,
