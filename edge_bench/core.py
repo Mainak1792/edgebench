@@ -1,7 +1,7 @@
 """Core benchmark engine — orchestrates model loading, inference, and metric collection."""
 
-import time
 import statistics
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
@@ -9,8 +9,8 @@ from typing import Optional
 import numpy as np
 import psutil
 
-from edge_bench.utils.hardware import get_thermal_reading, get_gpu_utilization
 from edge_bench.backends import get_backend
+from edge_bench.utils.hardware import get_thermal_reading, get_gpu_utilization
 
 
 @dataclass
@@ -68,16 +68,16 @@ def run_benchmark(config: BenchmarkConfig) -> dict:
     process = psutil.Process()
     temp_start = get_thermal_reading()
 
-    for i in range(config.benchmark_iterations):
+    for _ in range(config.benchmark_iterations):
         # Memory before
         mem_before = process.memory_info().rss / (1024 * 1024)  # MB
 
         # Timed inference
         t0 = time.perf_counter()
         if config.mode == "llm":
-            result = backend.run_llm(session, test_input, max_tokens=config.max_tokens)
+            backend.run_llm(session, test_input, max_tokens=config.max_tokens)
         else:
-            result = backend.run(session, test_input)
+            backend.run(session, test_input)
         t1 = time.perf_counter()
 
         latency_ms = (t1 - t0) * 1000

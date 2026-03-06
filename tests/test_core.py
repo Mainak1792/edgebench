@@ -3,15 +3,12 @@
 import json
 import platform
 from pathlib import Path
-from unittest.mock import MagicMock, patch
 
-import pytest
-
+from edge_bench.core import BenchmarkConfig
+from edge_bench.reporters.json_report import save_json_report
+from edge_bench.reporters.markdown_report import format_markdown_table
 from edge_bench.utils.hardware import detect_hardware, get_thermal_reading
 from edge_bench.utils.model_info import detect_model_format, get_model_size
-from edge_bench.reporters.markdown_report import format_markdown_table
-from edge_bench.reporters.json_report import save_json_report
-from edge_bench.core import BenchmarkConfig
 
 
 class TestModelInfo:

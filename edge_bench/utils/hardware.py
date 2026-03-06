@@ -1,6 +1,5 @@
 """Hardware detection utilities — auto-detect platform, CPU, GPU, RAM, thermals."""
 
-import os
 import platform
 import subprocess
 from pathlib import Path

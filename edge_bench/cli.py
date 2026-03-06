@@ -7,17 +7,16 @@ from pathlib import Path
 
 import click
 from rich.console import Console
-from rich.panel import Panel
 from rich.table import Table
 
 from edge_bench import __version__
 from edge_bench.core import BenchmarkConfig, run_benchmark
+from edge_bench.reporters.html_report import save_html_report
+from edge_bench.reporters.json_report import save_json_report
+from edge_bench.reporters.markdown_report import format_markdown_table
+from edge_bench.reporters.terminal import print_results
 from edge_bench.utils.hardware import detect_hardware, format_hardware_info
 from edge_bench.utils.model_info import detect_model_format, get_model_size
-from edge_bench.reporters.terminal import print_results
-from edge_bench.reporters.json_report import save_json_report
-from edge_bench.reporters.html_report import save_html_report
-from edge_bench.reporters.markdown_report import format_markdown_table
 
 console = Console()
 
